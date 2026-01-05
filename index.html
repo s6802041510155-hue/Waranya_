@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waranya Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .blob {
+      position: absolute;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.6;
+      animation: float 10s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(20px, -20px); }
+    }
+    .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #ec4899; animation-delay: 0s; }
+    .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: #8b5cf6; animation-delay: 2s; }
+    .blob-3 { top: 40%; left: 40%; width: 300px; height: 300px; background: #f472b6; animation-delay: 4s; }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    /* Page Transitions */
+    .page {
+      display: none;
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-active { display: block; }
+
+    /* Timeline CSS */
+    .timeline-item { position: relative; padding-left: 3rem; padding-bottom: 2rem; border-left: 2px solid #e5e7eb; }
+    .timeline-item:last-child { border-left: none; }
+    .timeline-dot {
+      position: absolute; left: -9px; top: 0; width: 16px; height: 16px;
+      background: #ec4899; border-radius: 50%; border: 3px solid white;
+      box-shadow: 0 0 0 3px #fbcfe8;
+    }
+    
+    /* Hover Effects */
+    .hover-scale { transition: transform 0.3s; }
+    .hover-scale:hover { transform: scale(1.02); }
+
+    /* Typing Cursor */
+    .typing-text::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-pink-100 via-purple-100 to-indigo-100 min-h-screen relative text-slate-800">
+
+  <div class="blob blob-1 rounded-full"></div>
+  <div class="blob blob-2 rounded-full"></div>
+  <div class="blob blob-3 rounded-full"></div>
+
+  <div class="max-w-5xl mx-auto p-6 md:p-12 relative z-10">
+
+    <nav class="glass-card rounded-full p-2 mb-12 flex justify-center flex-wrap gap-2 shadow-lg sticky top-4 z-50">
+      <button onclick="showPage(0)" class="nav-btn active px-6 py-2 rounded-full text-sm font-semibold transition-all hover:bg-pink-100">Home</button>
+      <button onclick="showPage(1)" class="nav-btn px-6 py-2 rounded-full text-sm font-semibold transition-all hover:bg-pink-100">About Me</button>
+      <button onclick="showPage(2)" class="nav-btn px-6 py-2 rounded-full text-sm font-semibold transition-all hover:bg-pink-100">Education</button>
+      <button onclick="showPage(3)" class="nav-btn px-6 py-2 rounded-full text-sm font-semibold transition-all hover:bg-pink-100">Skills</button>
+    </nav>
+
+    <div class="page page-active text-center">
+      <div class="glass-card rounded-[3rem] p-10 md:p-16 shadow-2xl flex flex-col items-center hover-scale">
+        <div class="relative mb-8 group">
+          <div class="absolute inset-0 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full blur opacity-50 group-hover:opacity-75 transition duration-500"></div>
+          
+          <img src="profile.jpg" 
+               class="relative w-64 h-64 md:w-72 md:h-72 rounded-full object-cover border-4 border-white shadow-xl">
+        </div>
+
+        <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-purple-600 mb-4">
+          Waranya Chaweewan
+        </h1>
+
+        <p class="text-gray-600 text-lg md:text-xl mb-8 font-medium">
+          I am a <span class="text-pink-500 typing-text" id="typewriter"></span>
+        </p>
+
+        <button onclick="showPage(1)"
+          class="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-10 py-3 rounded-full shadow-lg font-semibold hover:shadow-pink-500/30 hover:-translate-y-1 transition-all duration-300">
+          <i class="fas fa-user-circle mr-2"></i> View My Profile
+        </button>
+      </div>
+    </div>
+
+    <div class="page space-y-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <section class="md:col-span-3 glass-card rounded-[2rem] p-8 shadow-lg hover-scale">
+          <h2 class="text-2xl font-bold text-pink-600 mb-4"><i class="fas fa-quote-left mr-2"></i>Profile Summary</h2>
+          <p class="text-gray-700 leading-relaxed">
+            I am a student in the field of <strong>Computer Education</strong> with a strong interest in teaching, educational technology, and personal development. I am committed to improving my skills in both technology and pedagogy to become a qualified and professional teacher in the future.
+          </p>
+        </section>
+
+        <section class="md:col-span-2 glass-card rounded-[2rem] p-8 shadow-lg">
+          <h2 class="text-xl font-bold text-purple-600 mb-6"><i class="far fa-id-card mr-2"></i>Personal Info</h2>
+          <div class="grid grid-cols-2 gap-y-4 text-sm text-gray-700">
+             <div><span class="font-bold block text-gray-400 text-xs uppercase">Name</span> Waranya Chaweewan</div>
+             <div><span class="font-bold block text-gray-400 text-xs uppercase">Nickname</span> Palmy</div>
+             <div><span class="font-bold block text-gray-400 text-xs uppercase">Birth Date</span> March 5, 2005</div>
+             <div><span class="font-bold block text-gray-400 text-xs uppercase">Age</span> 20 Years Old</div>
+             <div><span class="font-bold block text-gray-400 text-xs uppercase">Nationality</span> Thai</div>
+          </div>
+        </section>
+
+        <section class="md:col-span-1 bg-gradient-to-br from-pink-500 to-purple-600 text-white rounded-[2rem] p-8 shadow-lg flex flex-col justify-center">
+          <h2 class="text-xl font-bold mb-4"><i class="fas fa-bullseye mr-2"></i>Objective</h2>
+          <p class="text-sm opacity-90 leading-relaxed">
+            To successfully graduate and pass the licensure examination for government teachers to provide quality education and long-term career stability.
+          </p>
+        </section>
+
+        <section class="md:col-span-3 glass-card rounded-[2rem] p-8 shadow-lg">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+            <i class="fas fa-envelope-open-text text-pink-500"></i> Contact Me
+          </h2>
+          
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+              <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center text-pink-500">
+                <i class="fas fa-envelope text-xl"></i>
+              </div>
+              <div>
+                <span class="text-xs text-gray-400 uppercase font-bold">Email</span>
+                <div class="text-gray-700 break-all text-sm font-medium">s6802041510155@email.kmutnb.ac.th</div>
+              </div>
+            </div>
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+              <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-500">
+                <i class="fas fa-phone text-xl"></i>
+              </div>
+              <div>
+                <span class="text-xs text-gray-400 uppercase font-bold">Phone</span>
+                <div class="text-gray-700 text-sm font-medium">089-040-0769</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="page">
+      <section class="glass-card rounded-[2.5rem] p-10 shadow-lg">
+        <h2 class="text-3xl font-bold text-center text-pink-600 mb-12">Education Journey</h2>
+        
+        <div class="max-w-3xl mx-auto ml-4 md:ml-10">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-pink-100 hover:shadow-md transition">
+              <div class="flex items-center gap-4 mb-2">
+                <img src="kmutnb.png" class="w-12 h-12 object-contain">
+                <div>
+                  <h3 class="font-bold text-pink-600">King Mongkut's University (KMUTNB)</h3>
+                  <span class="text-xs bg-pink-100 text-pink-600 px-2 py-1 rounded-full">Present</span>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 mt-2">Faculty of Education and Industrial Technology<br>Dept of Computer Education (TCT)</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 hover:shadow-md transition">
+              <div class="flex items-center gap-4 mb-2">
+                <img src="saraburi.png" class="w-12 h-12 object-contain">
+                <div>
+                  <h3 class="font-bold text-purple-600">Saraburi Vocational College</h3>
+                  <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-full">Higher Voc. Cert.</span>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 mt-2">Digital Business Technology</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+             <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 hover:shadow-md transition">
+              <div class="flex items-center gap-4 mb-2">
+                <img src="saraburi.png" class="w-12 h-12 object-contain">
+                <div>
+                  <h3 class="font-bold text-purple-600">Saraburi Vocational College</h3>
+                  <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-full">Voc. Cert.</span>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 mt-2">Business Computer</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+             <div class="timeline-dot" style="background:#ccc; border-color:#fff;"></div>
+             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+               <div class="flex items-center gap-4 mb-2">
+                 <img src="pratheep.png" class="w-12 h-12 object-contain">
+                 <div>
+                   <h3 class="font-bold text-gray-600">Pratheep Withayathan School</h3>
+                   <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-full">Junior High</span>
+                 </div>
+               </div>
+             </div>
+          </div>
+
+           <div class="timeline-item">
+             <div class="timeline-dot" style="background:#ccc; border-color:#fff;"></div>
+             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+               <div class="flex items-center gap-4 mb-2">
+                 <img src="anuban.png" class="w-12 h-12 object-contain">
+                 <div>
+                   <h3 class="font-bold text-gray-600">Anuban Wihan Daeng School</h3>
+                   <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-full">Primary</span>
+                 </div>
+               </div>
+             </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <div class="page space-y-8">
+      
+      <section class="glass-card rounded-[2.5rem] p-10 shadow-lg">
+        <h2 class="text-2xl font-bold text-pink-600 mb-8"><i class="fas fa-tools mr-2"></i>My Skills</h2>
+        
+        <div class="flex flex-wrap gap-4">
+          <div class="flex-1 min-w-[200px] bg-white px-6 py-6 rounded-2xl shadow-sm border-b-4 border-pink-400 hover:-translate-y-1 transition duration-300 text-center">
+            <h3 class="font-bold text-gray-700 text-lg">Photography</h3>
+          </div>
+          <div class="flex-1 min-w-[200px] bg-white px-6 py-6 rounded-2xl shadow-sm border-b-4 border-purple-400 hover:-translate-y-1 transition duration-300 text-center">
+            <h3 class="font-bold text-gray-700 text-lg">Teamwork</h3>
+          </div>
+          <div class="flex-1 min-w-[200px] bg-white px-6 py-6 rounded-2xl shadow-sm border-b-4 border-blue-400 hover:-translate-y-1 transition duration-300 text-center">
+            <h3 class="font-bold text-gray-700 text-lg">MS Office</h3>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card rounded-[2.5rem] p-10 shadow-lg">
+        <h2 class="text-2xl font-bold text-purple-600 mb-6"><i class="fas fa-heart mr-2"></i>Interests</h2>
+        <div class="flex flex-wrap gap-3">
+          <span class="bg-purple-100 text-purple-700 px-6 py-3 rounded-full text-sm font-medium">Teaching</span>
+          <span class="bg-pink-100 text-pink-700 px-6 py-3 rounded-full text-sm font-medium">EdTech</span>
+          <span class="bg-green-100 text-green-700 px-6 py-3 rounded-full text-sm font-medium">Traveling</span>
+          <span class="bg-yellow-100 text-yellow-700 px-6 py-3 rounded-full text-sm font-medium">Content Creation</span>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const buttons = document.querySelectorAll('.nav-btn');
+
+    function showPage(index) {
+      pages.forEach((page) => {
+        page.classList.remove('page-active');
+      });
+      if(pages[index]) {
+        pages[index].classList.add('page-active');
+      }
+
+      buttons.forEach((btn, i) => {
+        if(i === index) {
+          btn.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-purple-500', 'text-white', 'shadow-md');
+          btn.classList.remove('text-slate-600', 'hover:bg-pink-100');
+        } else {
+          btn.classList.remove('bg-gradient-to-r', 'from-pink-500', 'to-purple-500', 'text-white', 'shadow-md');
+          btn.classList.add('text-slate-600', 'hover:bg-pink-100');
+        }
+      });
+    }
+
+    showPage(0);
+
+    const textToType = "Computer Education Student";
+    const typeWriterElement = document.getElementById('typewriter');
+    let i = 0;
+
+    function typeWriter() {
+      if (i < textToType.length) {
+        typeWriterElement.innerHTML += textToType.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    }
+    
+    setTimeout(typeWriter, 1000);
+  </script>
+</body>
+</html>
